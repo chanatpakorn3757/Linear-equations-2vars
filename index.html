@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // MATH — Systems of Linear Equations (2 Variables)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Cline x1='20' y1='75' x2='80' y2='25' stroke='%2338bdf8' stroke-width='6'/%3E%3Cline x1='20' y1='28' x2='80' y2='72' stroke='%23fbbf24' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%234ade80'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <a class="btn" href="https://chanatpakorn3757.github.io/SeikoKam/" title="กลับหน้าหลัก SEIKO">◀ SEIKO</a>
+      <div class="brand">
+        <h1>SEIKO // MATH <span class="topic-pill">2-VARIABLE LINEAR SYSTEMS</span></h1>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="view-container">
+    <!-- MODE TABS -->
+    <div class="mode-tabs" id="modeTabs">
+      <button class="m-tab active" data-mode="graph">1. กราฟเส้นตรง &amp; จุดตัด (x, y)</button>
+      <button class="m-tab" data-mode="solver">2. วิธีทำทีละขั้น (กำจัดตัวแปร &amp; แทนค่า)</button>
+      <button class="m-tab" data-mode="practice">3. ฝึกแก้ระบบสมการ &amp; โจทย์ปัญหา 4 ระดับ</button>
+      <button class="m-tab" data-mode="theory">4. สรุปทฤษฎีความชัน &amp; สูตรลัดเช็กคำตอบ</button>
+    </div>
+
+    <!-- ============================================================
+         MODE 1: INTERACTIVE GRAPHING & INTERSECTION LAB
+         ============================================================ -->
+    <section class="mode-section" id="mode-graph">
+      <div class="lab-layout">
+        <!-- LEFT: COORDINATE PLANE CANVAS -->
+        <div class="canvas-panel">
+          <div class="canvas-top-bar">
+            <span class="apparatus-tag">CARTESIAN COORDINATE PLANE</span>
+            <span class="status-badge" id="intersectionBadge">จุดตัด (x, y) = (2, 1)</span>
+          </div>
+
+          <canvas id="graphCanvas" width="480" height="380"></canvas>
+
+          <div class="graph-legend">
+            <span class="leg-item"><i style="background:#38bdf8;"></i> สมการที่ 1 (L₁)</span>
+            <span class="leg-item"><i style="background:#fbbf24;"></i> สมการที่ 2 (L₂)</span>
+            <span class="leg-item"><i style="background:#4ade80;"></i> จุดตัดคำตอบ (x, y)</span>
+          </div>
+
+          <div class="preset-btns">
+            <button class="btn small" id="presetUniqueBtn">✓ กราฟตัดกัน 1 จุด</button>
+            <button class="btn small" id="presetParallelBtn">∥ กราฟขนาน (ไม่มีคำตอบ)</button>
+            <button class="btn small" id="presetCoincideBtn">≡ กราฟทับกัน (ไม่จำกัด)</button>
+            <button class="btn small" id="randomSysBtn">🎲 สุ่มระบบสมการ</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: SYSTEM EQUATIONS & SLOPE ANALYSIS -->
+        <div class="inspector-panel">
+          <div class="info-card">
+            <div class="card-kicker">ระบบสมการเชิงเส้นสองตัวแปร: a₁x + b₁y = c₁ และ a₂x + b₂y = c₂</div>
+            <h2>ปรับค่าสัมประสิทธิ์และวิเคราะห์ความชัน</h2>
+
+            <!-- EQUATION 1 -->
+            <div class="eq-input-card eq1">
+              <div class="eq-header">
+                <strong>สมการที่ 1 (L₁): <span id="eq1TextDisplay">2x + y = 5</span></strong>
+                <span class="slope-tag" id="eq1SlopeTag">ความชัน m₁ = -2</span>
+              </div>
+              <div class="coeff-row-3">
+                <label>a₁: <input type="number" id="a1Input" value="2" min="-15" max="15"></label>
+                <label>b₁: <input type="number" id="b1Input" value="1" min="-15" max="15"></label>
+                <label>c₁: <input type="number" id="c1Input" value="5" min="-40" max="40"></label>
+              </div>
+            </div>
+
+            <!-- EQUATION 2 -->
+            <div class="eq-input-card eq2">
+              <div class="eq-header">
+                <strong>สมการที่ 2 (L₂): <span id="eq2TextDisplay">x − y = 1</span></strong>
+                <span class="slope-tag" id="eq2SlopeTag">ความชัน m₂ = 1</span>
+              </div>
+              <div class="coeff-row-3">
+                <label>a₂: <input type="number" id="a2Input" value="1" min="-15" max="15"></label>
+                <label>b₂: <input type="number" id="b2Input" value="-1" min="-15" max="15"></label>
+                <label>c₂: <input type="number" id="c2Input" value="1" min="-40" max="40"></label>
+              </div>
+            </div>
+
+            <!-- ANALYSIS SUMMARY -->
+            <div class="analysis-box" id="systemAnalysisBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2: STEP-BY-STEP SOLVER (ELIMINATION & SUBSTITUTION)
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-solver">
+      <div class="solver-card">
+        <div class="solver-header">
+          <div>
+            <span class="card-kicker">ALGEBRAIC STEP-BY-STEP ENGINE</span>
+            <h2>แสดงวิธีแก้ระบบสมการเชิงเส้นสองตัวแปรอย่างละเอียด</h2>
+          </div>
+          <div class="method-toggle">
+            <button class="btn primary-action" id="btnElimination">วิธีกำจัดตัวแปร (Elimination)</button>
+            <button class="btn" id="btnSubstitution">วิธีแทนค่าตัวแปร (Substitution)</button>
+          </div>
+        </div>
+
+        <div class="active-sys-banner" id="solverSysBanner"></div>
+        <div class="steps-container" id="solverStepsOutput"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: PRACTICE & WORD PROBLEMS (4 LEVELS)
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-practice">
+      <div class="practice-card">
+        <div class="practice-header">
+          <div>
+            <span class="card-kicker">INTERACTIVE 2-VARIABLE PROBLEM GENERATOR</span>
+            <h2>แบบฝึกหัดระบบสมการและโจทย์ปัญหาประยุกต์</h2>
+          </div>
+          <div class="level-selector">
+            <select id="practiceLevelSelect">
+              <option value="1">ระดับ 1: กำจัดตัวแปรได้ทันที (สัมประสิทธิ์เท่ากัน)</option>
+              <option value="2" selected>ระดับ 2: คูณปรับสัมประสิทธิ์ (Elimination)</option>
+              <option value="3">ระดับ 3: ระบบสมการเศษส่วนและทศนิยม</option>
+              <option value="4">ระดับ 4: โจทย์ปัญหา (นับขา / สารละลาย / ทวนน้ำ-ตามน้ำ)</option>
+            </select>
+            <button class="btn primary-action" id="newSysProbBtn">สุ่มโจทย์ใหม่</button>
+          </div>
+        </div>
+
+        <div class="problem-prompt-box" id="sysProbPrompt"></div>
+
+        <div class="answer-bar">
+          <label for="ansXInput">x =</label>
+          <input type="text" id="ansXInput" placeholder="ค่า x">
+          <label for="ansYInput">y =</label>
+          <input type="text" id="ansYInput" placeholder="ค่า y">
+          <button class="btn primary-action" id="checkSysAnsBtn">ตรวจคำตอบ (x, y)</button>
+          <button class="btn" id="showSysHintBtn">ดูเฉลยวิธีทำละเอียด</button>
+        </div>
+
+        <div class="feedback-box hidden" id="sysPracticeFeedback"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 4: THEORY, SLOPE & RATIO CHECK
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-theory">
+      <div class="theory-grid">
+        <div class="info-card">
+          <div class="card-kicker">1. รูปมาตรฐานและรูปความชัน-จุดตัดแกน</div>
+          <h2>ความสัมพันธ์ระหว่างสมการกับกราฟเส้นตรง</h2>
+          <p class="theory-text">
+            สมการเชิงเส้นสองตัวแปรอยู่ในรูปทั่วไป <strong>ax + by = c</strong> (เมื่อ $a, b$ ไม่เป็นศูนย์พร้อมกัน) เมื่อจัดรูปให้ $y$ อยู่ตัวเดียวจะได้รูปความชัน:
+          </p>
+          <div class="formula-highlight">
+            y = mx + k &nbsp;&nbsp;โดยความชัน m = −a / b และจุดตัดแกน Y = c / b
+          </div>
+          <ul class="prop-list">
+            <li><strong>ความชันเป็นบวก (m &gt; 0):</strong> กราฟเอียงขึ้นจากซ้ายไปขวา</li>
+            <li><strong>ความชันเป็นลบ (m &lt; 0):</strong> กราฟเอียงลงจากซ้ายไปขวา</li>
+            <li><strong>ความชันเป็นศูนย์ (m = 0):</strong> เส้นตรงแนวนอนขนานแกน X (สมการ y = k)</li>
+            <li><strong>หาความชันไม่ได้ (b = 0):</strong> เส้นตรงแนวตั้งขนานแกน Y (สมการ x = h)</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="card-kicker">2. สูตรลัดตรวจสอบจำนวนคำตอบโดยไม่ต้องวาดกราฟ</div>
+          <h2>อัตราส่วนสัมประสิทธิ์และกฎของคราเมอร์</h2>
+          <p class="theory-text">
+            พิจารณาระบบสมการ $a_1x + b_1y = c_1$ และ $a_2x + b_2y = c_2$:
+          </p>
+          <ul class="prop-list">
+            <li><strong>1. มีคำตอบเดียว (ตัดกัน 1 จุด):</strong> เมื่อ $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$ (หรือ $a_1b_2 - a_2b_1 \neq 0$)</li>
+            <li><strong>2. ไม่มีคำตอบ (ขนานกัน):</strong> เมื่อ $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$ (ความชันเท่ากัน แต่ระยะตัดแกน Y ต่างกัน)</li>
+            <li><strong>3. มีคำตอบไม่จำกัด (ทับกันสนิท):</strong> เมื่อ $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$ (สมการหนึ่งเป็นพหุคูณของอีกสมการ)</li>
+            <li><strong>สูตรลัดหาค่า (x, y) ทันที:</strong> $x = \frac{c_1b_2 - c_2b_1}{a_1b_2 - a_2b_1}$ และ $y = \frac{a_1c_2 - a_2c_1}{a_1b_2 - a_2b_1}$</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
